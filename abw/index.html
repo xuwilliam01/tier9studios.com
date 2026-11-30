@@ -475,20 +475,19 @@
                 return s;
             }
 
-            // Props are drawn at their in-game size, as two separate rows. Back-row props (bushes, trees) stand behind the
-            // floor, sunk by their most common in-game depth, so its top tile row covers their base. Front props stand on
-            // the path line, where the floor is solid under them, and are drawn behind the monsters, so none of them
-            // shows under a monster's feet.
+            // Props are drawn at their in-game size and depth, as two separate rows. A prop's sink is how far below the
+            // floor's top edge its bottom stands in the game's zones, in tiles. Back-row props (bushes, trees) stand behind
+            // the floor, so its top tile row covers their base. Front props stand on the floor and are drawn behind the
+            // monsters, as in the game, so a monster walks across a prop that lies on the path.
             // The path line: the middle of the biome's walkable band, in tiles below the floor's top edge.
             function pathLine(b) { return (b.feet[0] + b.feet[1]) / 2; }
             function placeProps(s) {
                 var decor = s.biome.decor;
-                placeRow(s, s.back, decor.filter(function (p) { return p.back; }), 1, 4, null);
-                placeRow(s, s.props, decor.filter(function (p) { return !p.back; }), 1.5, 5, pathLine(s.biome));
+                placeRow(s, s.back, decor.filter(function (p) { return p.back; }), 1, 4);
+                placeRow(s, s.props, decor.filter(function (p) { return !p.back; }), 1.5, 5);
             }
 
-            // sink: how far below the floor's top edge each prop's bottom stands, in tiles; null keeps each prop's own.
-            function placeRow(s, layer, items, minGap, maxGap, sink) {
+            function placeRow(s, layer, items, minGap, maxGap) {
                 layer.textContent = "";
                 if (!items.length) return;
                 var w = layer.clientWidth, floorH = s.floor.offsetHeight, cell = floorH / 2.4;
@@ -501,8 +500,7 @@
                     d.style.backgroundImage = url(p.file);
                     d.style.backgroundSize = p.frames * pw + "px " + ph + "px";
                     var flip = Math.random() < p.flip ? " scaleX(-1)" : "";
-                    var depth = sink == null ? p.sink : sink;
-                    d.style.transform = "translate(" + x + "px," + -(floorH - depth * cell) + "px)" + flip;
+                    d.style.transform = "translate(" + x + "px," + -(floorH - p.sink * cell) + "px)" + flip;
                     if (p.frames > 1 && !still) {
                         d.animate([{ backgroundPosition: "0 0" }, { backgroundPosition: -p.frames * pw + "px 0" }],
                             { duration: p.frames / p.fps * 1000, iterations: Infinity, easing: "steps(" + p.frames + ")" });
