@@ -37,8 +37,8 @@ Do not move, rename or reformat these without checking what reads them.
 The home page, `/abw/`, the careers pages and `404.html` draw a live World 1 biome from 9999+ Weapons behind them: the battle
 background, floor, props and monsters, all cut from the game and listed in `assets/abw/biomes.json`.
 `assets/site/world.js` builds it. `/abw/` draws the same kind of scene with its own inline script and page defaults.
-All monsters walk one line through the middle of the path, and the front props stand at the path's top edge,
-behind them. The scene moves for every visitor, including one whose system asks for reduced motion; the
+All monsters walk one line through the middle of the path, and the front props stand on the same line,
+drawn behind them. The scene moves for every visitor, including one whose system asks for reduced motion; the
 editor's Motion setting can instead hold it still for those visitors, or for everyone. `/abw/` always moves.
 Panels are frosted glass; headings use Ioskeley Mono, body text the system font.
 
